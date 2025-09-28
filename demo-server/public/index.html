@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Browser - Demo & Installation</title>
+    <link rel="stylesheet" href="demo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="demo-container">
+        <!-- Header -->
+        <header class="demo-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🤖</div>
+                    <h1>AI Browser</h1>
+                </div>
+                <div class="version-badge">MVP v0.1.0</div>
+            </div>
+            <p class="tagline">AI-first consumer browser with intelligent automation</p>
+        </header>
+
+        <!-- Status Dashboard -->
+        <section class="status-section">
+            <h2>System Status</h2>
+            <div class="status-grid">
+                <div class="status-item">
+                    <div class="status-indicator" id="backend-status">🔴</div>
+                    <div class="status-info">
+                        <h3>Backend API</h3>
+                        <p id="backend-info">Checking...</p>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <div class="status-indicator" id="extension-status">🔴</div>
+                    <div class="status-info">
+                        <h3>Extension Files</h3>
+                        <p id="extension-info">Checking...</p>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <div class="status-indicator" id="flows-status">🔴</div>
+                    <div class="status-info">
+                        <h3>AI Flows</h3>
+                        <p id="flows-info">Checking...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Installation Guide -->
+        <section class="install-section">
+            <h2>🚀 Installation & Setup</h2>
+
+            <div class="install-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Download Extension</h3>
+                        <p>Download the AI Browser extension files</p>
+                        <button class="download-btn" onclick="downloadExtension()">
+                            📦 Download Extension
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Load in Chrome</h3>
+                        <div class="substeps">
+                            <p>• Open Chrome and go to <code>chrome://extensions/</code></p>
+                            <p>• Enable "Developer mode" (toggle in top right)</p>
+                            <p>• Click "Load unpacked" and select the downloaded folder</p>
+                            <p>• Pin the extension to your toolbar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Configure API Key</h3>
+                        <p>Add your OpenAI API key to enable AI features</p>
+                        <div class="api-key-form">
+                            <input type="password" id="api-key-input" placeholder="sk-..." />
+                            <button onclick="setApiKey()">Set Key</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Start Using AI Features</h3>
+                        <p>Open the side panel and try these features:</p>
+                        <div class="feature-list">
+                            <div class="feature">📄 Summarize pages</div>
+                            <div class="feature">📂 Auto-organize tabs</div>
+                            <div class="feature">⏰ Set smart reminders</div>
+                            <div class="feature">💬 Chat with AI assistant</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Demo -->
+        <section class="demo-section">
+            <h2>🎮 Live Demo</h2>
+            <p>Test the AI features directly from this page:</p>
+
+            <div class="demo-features">
+                <div class="demo-feature">
+                    <h3>Chat with AI</h3>
+                    <div class="demo-chat">
+                        <div class="chat-messages" id="demo-chat-messages"></div>
+                        <div class="chat-input-container">
+                            <input type="text" id="demo-chat-input" placeholder="Ask me anything..." />
+                            <button onclick="sendDemoMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-feature">
+                    <h3>Test AI Flows</h3>
+                    <div class="flow-buttons">
+                        <button onclick="testFlow('summarize_page')" class="flow-btn">
+                            📄 Test Page Summarization
+                        </button>
+                        <button onclick="testFlow('organize_tabs')" class="flow-btn">
+                            📂 Test Tab Organization
+                        </button>
+                        <button onclick="testFlow('set_reminder')" class="flow-btn">
+                            ⏰ Test Reminder System
+                        </button>
+                    </div>
+                    <div id="flow-results" class="flow-results"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Overview -->
+        <section class="architecture-section">
+            <h2>🏗️ Architecture Overview</h2>
+            <div class="architecture-diagram">
+                <div class="arch-component">
+                    <h4>Browser Extension</h4>
+                    <p>React + TypeScript<br/>Chrome Extension API</p>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-component">
+                    <h4>Backend API</h4>
+                    <p>FastAPI + Python<br/>AI Orchestration</p>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-component">
+                    <h4>AI Models</h4>
+                    <p>OpenAI GPT<br/>Intent Classification</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="demo-footer">
+            <div class="footer-content">
+                <p>AI Browser MVP - Built with Claude Code</p>
+                <div class="footer-links">
+                    <a href="#" onclick="showLogs()">View Logs</a>
+                    <a href="/extension/manifest.json" target="_blank">Extension Manifest</a>
+                    <a href="http://localhost:8000/docs" target="_blank">API Docs</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Logs Modal -->
+    <div id="logs-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogs()">&times;</span>
+            <h2>System Logs</h2>
+            <div id="logs-content" class="logs-content"></div>
+        </div>
+    </div>
+
+    <script src="demo.js"></script>
+</body>
+</html>

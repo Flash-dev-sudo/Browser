@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Browser</title>
+  <link rel="stylesheet" href="styles/sidepanel.css">
+</head>
+<body>
+  <div id="ai-browser-sidepanel" class="sidepanel">
+    <!-- Header with AI Toggle -->
+    <header class="sidepanel-header">
+      <div class="header-title">
+        <h1>AI Browser</h1>
+        <div class="ai-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="ai-toggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label">AI</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="sidepanel-nav">
+      <button class="nav-tab active" data-tab="chat">Chat</button>
+      <button class="nav-tab" data-tab="tabs">Tabs</button>
+      <button class="nav-tab" data-tab="bookmarks">Bookmarks</button>
+      <button class="nav-tab" data-tab="reminders">Reminders</button>
+    </nav>
+
+    <!-- Chat Dock Tab -->
+    <section id="chat-tab" class="tab-content active">
+      <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+          <div class="welcome-message">
+            <p>👋 Hey! I'm your AI assistant. I can help you:</p>
+            <ul>
+              <li>📄 Summarize web pages</li>
+              <li>📂 Organize your tabs</li>
+              <li>⏰ Set reminders</li>
+              <li>💬 Answer questions</li>
+            </ul>
+            <p>Try asking me something!</p>
+          </div>
+        </div>
+
+        <div class="chat-input-container">
+          <div class="quick-actions">
+            <button class="quick-action" data-action="summarize">Summarize page</button>
+            <button class="quick-action" data-action="organize">Organize tabs</button>
+            <button class="quick-action" data-action="remind">Set reminder</button>
+          </div>
+
+          <div class="chat-input-wrapper">
+            <textarea
+              id="chat-input"
+              placeholder="Type your message or use AI commands..."
+              rows="1"
+            ></textarea>
+            <button id="send-button" class="send-button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs Tab -->
+    <section id="tabs-tab" class="tab-content">
+      <div class="tabs-container">
+        <div class="tabs-header">
+          <h3>Tab Groups</h3>
+          <button id="organize-tabs-btn" class="organize-button">Auto-organize</button>
+        </div>
+        <div id="tab-groups" class="tab-groups">
+          <!-- Tab groups will be dynamically populated -->
+        </div>
+
+        <div class="ungrouped-tabs">
+          <h4>Ungrouped Tabs</h4>
+          <div id="ungrouped-tabs-list" class="tab-list">
+            <!-- Ungrouped tabs will be populated here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bookmarks Tab -->
+    <section id="bookmarks-tab" class="tab-content">
+      <div class="bookmarks-container">
+        <div class="bookmarks-header">
+          <h3>Bookmarks</h3>
+          <button id="add-bookmark-btn">+ Add</button>
+        </div>
+        <div id="bookmarks-list" class="bookmarks-list">
+          <!-- Bookmarks will be dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Reminders Tab -->
+    <section id="reminders-tab" class="tab-content">
+      <div class="reminders-container">
+        <div class="reminders-header">
+          <h3>Reminders</h3>
+          <button id="add-reminder-btn">+ Add</button>
+        </div>
+        <div id="reminders-list" class="reminders-list">
+          <!-- Reminders will be dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading indicator -->
+    <div id="loading-indicator" class="loading-indicator hidden">
+      <div class="loading-spinner"></div>
+      <span>Processing...</span>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/bookmarks.js"></script>
+  <script src="js/reminders.js"></script>
+  <script src="js/sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # AI Browser Backend
+  ai-browser-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-browser-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=true
+      - LOG_LEVEL=INFO
+      - ALLOWED_ORIGINS=*
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-your-api-key-here}
+    volumes:
+      - ./backend:/app
+      - ai-browser-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Demo Web Server (serves the extension for testing)
+  ai-browser-demo:
+    build:
+      context: ./demo-server
+      dockerfile: Dockerfile
+    container_name: ai-browser-demo
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./extension:/usr/share/nginx/html/extension
+      - ./demo-server/public:/usr/share/nginx/html
+    depends_on:
+      ai-browser-backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Development file watcher (optional)
+  ai-browser-watcher:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: ai-browser-watcher
+    volumes:
+      - ./backend:/app
+      - ./extension:/extension
+    command: python scripts/dev_watcher.py
+    depends_on:
+      - ai-browser-backend
+    profiles:
+      - dev
+
+volumes:
+  ai-browser-data:
+    driver: local
+
+networks:
+  default:
+    name: ai-browser-network
